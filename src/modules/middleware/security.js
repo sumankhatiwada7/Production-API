@@ -3,6 +3,10 @@ import { slidingWindow } from '@arcjet/node';
 import logger from '../../config/logger/winston.js';
 
 const arcjetMiddleware = async (req, res, next) => {
+  if (!aj) {
+    return next();
+  }
+
   try {
     const role = req.user?.role || 'guest';
     let limit;

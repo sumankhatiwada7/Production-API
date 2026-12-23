@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+.env.*
+.vscode
+.idea
+node_modules
+logs
+npm-debug.log*

@@ -1,30 +1,35 @@
 import arcjet, { shield, detectBot, slidingWindow } from "@arcjet/node";
+import logger from "../logger/winston.js";
 
+const key = process.env.ARCJET_KEY;
+const isProduction = process.env.NODE_ENV === "production";
 
-const aj = arcjet({
+if (!key && isProduction) {
+  throw new Error("ARCJET_KEY must be configured in production");
+}
 
-  key: process.env.ARCJET_KEY,
+if (!key) {
+  logger.warn("Arcjet is disabled because ARCJET_KEY is not configured");
+}
+
+const ruleMode = isProduction ? "LIVE" : "DRY_RUN";
+const aj = key ? arcjet({
+  key,
   rules: [
-    
-    shield({ mode: "LIVE" }),
-   
+    shield({ mode: ruleMode }),
     detectBot({
-      mode: "LIVE", // Blocks requests. Use "DRY_RUN" to log only
-      // Block all bots except the following
+      mode: ruleMode,
       allow: [
-        "CATEGORY:SEARCH_ENGINE", 
+        "CATEGORY:SEARCH_ENGINE",
         "CATEGORY:PREVIEW",
-
       ],
     }),
-    // Create a token bucket rate limit. Other algorithms are supported.
     slidingWindow({
-      mode: "LIVE", 
-      interval: '2s', 
+      mode: ruleMode,
+      interval: '2s',
       max: 5,
-    
     }),
   ],
-});
+}) : null;
 
 export default aj;

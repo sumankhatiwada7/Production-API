@@ -1,8 +1,8 @@
-import dotenv from "dotenv";
-import {neon,} from "@neondatabase/serverless";
-import {drizzle} from "drizzle-orm/neon-http";
+import pg from 'pg';
+import { drizzle } from 'drizzle-orm/node-postgres';
 
-const sql = neon(process.env.database_url);
+const { Pool } = pg;
+const sql = new Pool({ connectionString: process.env.database_url });
 const db = drizzle(sql);
 
-export{db,sql};
+export { db, sql };
