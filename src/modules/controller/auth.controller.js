@@ -1,7 +1,9 @@
 import bcrypt from "bcrypt";
-import logger from "../../config/logger/winston.js";
-import { db } from "../../config/db/drizzle.js";
+import logger from "../../config/logger/winston.js"
+import { db } from "../../config/database/database.js";
+import { eq } from "drizzle-orm";
 import { users } from "../model/user.model.js";
+import { loginSchema, registerSchema } from "../validation/validation.js";
 import {generateAccessToken,generateRefreshToken,verifyRefreshToken} from "../../config/jwt/token.js";
 
 export async function register(req, res) {
@@ -78,7 +80,7 @@ export async function refreshToken(req, res) {
             logger.error(`No refresh token provided`);
            return res.status(401).json({ message: 'No refresh token provided' });
        }
-       const verifiedToken =verfiyRefreshToken(refreshToken);
+       const verifiedToken =verifyRefreshToken(refreshToken);
        if(!verifiedToken){
             logger.error(`Invalid refresh token`);
            return res.status(401).json({ message: 'Invalid refresh token' });

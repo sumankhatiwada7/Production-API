@@ -5,6 +5,7 @@ import morgan from 'morgan';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import authRoute from './modules/routes/auth.route.js';
+import arcjetmiddleware from './modules/middleware/security.js';
 
 
 const clientUrl = process.env.client_url ;
@@ -18,6 +19,7 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan('combined', { stream: { write: (message) => logger.info(message.trim()) } }));
+app.use(arcjetmiddleware);
 
 app.use('/api/v1/auth', authRoute);
 app.get('/health', (req, res) => {

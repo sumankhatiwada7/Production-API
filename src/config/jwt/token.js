@@ -1,6 +1,5 @@
 import jwt from 'jsonwebtoken';
 import logger from '../../config/logger/winston.js';
-import { error } from 'winston';
 
 
 const accessTokenSecret = process.env.ACCESS_TOKEN_SECRET ;
@@ -62,3 +61,6 @@ const verifyRefreshToken = (token) => {
         throw error;
     }
 }
+
+
+export { generateAccessToken, generateRefreshToken, verifyAccessToken, verifyRefreshToken };

@@ -8,6 +8,13 @@
       "when": 1797920670804,
       "tag": "0000_wild_living_mummy",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798010383773,
+      "tag": "0001_quiet_ogun",
+      "breakpoints": true
     }
   ]
 }
